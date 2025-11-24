@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crecemos - Bienestar Emocional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .fade-in-page {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    .fade-in {
+      animation: fadeInUp 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll reveal initial state */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .scroll-reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cards styling */
+    .service-card, .why-card {
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+    .service-card:hover, .why-card:hover {
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      transform: translateY(-6px);
+    }
+
+    /* Buttons styling */
+    .btn-primary, .btn-outline {
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 8px;
+    }
+    .btn-primary:hover {
+      background-color: #ff6f91;
+      box-shadow: 0 6px 15px rgba(255,111,145,0.5);
+      color: #fff;
+    }
+    .btn-outline {
+      border: 2px solid var(--forest);
+      color: var(--forest);
+      background-color: transparent;
+    }
+    .btn-outline:hover {
+      background-color: var(--forest);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(34, 139, 34, 0.5);
+    }
+
+    /* Uniform spacing and centering */
+    .service-card .icon, .why-card img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .service-card h3, .why-card h4 {
+      text-align: center;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      text-align: center;
+    }
+    .why-card h4 {
+      margin-top: 1rem;
+    }
+
+    /* Positioning for hero and servicios relative to contain pseudo-elements */
+    .hero, #servicios {
+      position: relative;
+      overflow: visible;
+    }
+
+    /* Animations for doodles */
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.5; transform: scale(1.2); }
+    }
+    @keyframes pulse {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.6; transform: scale(1.3); }
+    }
+    @keyframes sway {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    /* New style for service details */
+    .service-details {
+      display: none;
+      padding-top: 0.5rem;
+      color: #333;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body class="fade-in-page">
+  <header class="site-header py-3">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center gap-2">
+        <!-- simple logo: doodle leaf + text -->
+        <svg width="44" height="44" viewBox="0 0 64 64" class="logo-svg" aria-hidden>
+          <g fill="none" stroke="var(--forest)" stroke-width="2">
+            <path d="M12 36c12-12 28-12 40 0" stroke-linecap="round"/>
+            <path d="M42 14c6 6 4 16-4 22" stroke-linecap="round"/>
+          </g>
+          <circle cx="46" cy="18" r="2" fill="var(--yellow)"/>
+        </svg>
+        <span class="logo-text">Crecemos</span>
+      </a>
+      <nav>
+        <ul class="nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="agenda.html">Agenda</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero py-5">
+      <div class="container d-flex flex-column align-items-center text-center gap-4">
+        <div class="hero-illustration scroll-reveal">
+          <img src="https://i.pinimg.com/736x/03/09/1e/03091ed1ce4321ee8dc13e118b04da09.jpg" alt="Ilustración emocional" class="img-fluid hero-img fade-in">
+        </div>
+        <h1 class="display-title scroll-reveal">Crecemos con tu bienestar emocional</h1>
+        <p class="lead text-muted scroll-reveal">Apoyamos a niños y familias para desarrollar estabilidad emocional, resiliencia y alegría.</p>
+        <a href="#servicios" class="btn btn-primary btn-lg scroll-reveal">Ver Servicios</a>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-5">
+      <div class="container">
+        <h2 class="section-title text-center mb-4 scroll-reveal">Servicios</h2>
+        <div class="row g-3">
+          <!-- Card 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card service-card p-3 scroll-reveal">
+              <div class="icon mb-3">
+                <img src="https://i.pinimg.com/736x/62/9d/d9/629dd91c9724302042558c4e7a5aa4f2.jpg" alt="icono" class="service-icon fade-in">
+              </div>
+              <h3>Terapia Individual</h3>
+              <p class="small text-muted">Sesiones personalizadas para acompañar al niño.</p>
+              <a class="btn btn-outline" href="#">Más detalles</a>
+            </div>
+            <div class="service-details">Ofrecemos sesiones individuales adaptadas a las necesidades específicas del niño para fomentar su bienestar emocional y desarrollo personal.</div>
+          </div>
+          <!-- Card 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card service-card p-3 scroll-reveal">
+              <div class="icon mb-3">
+                <img src="https://i.pinimg.com/1200x/4b/6e/ac/4b6eac470c76e2fdf6060425bceed211.jpg" alt="icono" class="service-icon fade-in">
+              </div>
+              <h3>Terapia Grupal</h3>
+              <p class="small text-muted">Aprendizaje social y apoyo compartido.</p>
+              <a class="btn btn-outline" href="#">Más detalles</a>
+            </div>
+            <div class="service-details">Facilitamos grupos terapéuticos para promover habilidades sociales, empatía y apoyo mutuo entre los participantes.</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card service-card p-3 scroll-reveal">
+              <div class="icon mb-3">
+                <img src="https://i.pinimg.com/1200x/01/1c/e7/011ce73a20d1d1386adb5ce2bb2c7374.jpg" alt="icono" class="service-icon fade-in">
+              </div>
+              <h3>Regulación Emocional</h3>
+              <p class="small text-muted">Herramientas y técnicas para gestionar emociones.</p>
+              <a class="btn btn-outline" href="#">Más detalles</a>
+            </div>
+            <div class="service-details">Brindamos estrategias y ejercicios para que los niños aprendan a identificar, expresar y manejar sus emociones de manera saludable.</div>
+          </div>
+          <!-- Card 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card service-card p-3 scroll-reveal">
+              <div class="icon mb-3">
+                <img src="https://i.pinimg.com/1200x/51/f7/f5/51f7f550023a01ec2f88e66ed4da6780.jpg" alt="icono" class="service-icon fade-in">
+              </div>
+              <h3>Apoyo Familiar</h3>
+              <p class="small text-muted">Acompañamiento para padres y cuidadores.</p>
+              <a class="btn btn-outline" href="#">Más detalles</a>
+            </div>
+            <div class="service-details">Ofrecemos orientación y apoyo a familias para fortalecer vínculos y crear ambientes seguros y amorosos para el desarrollo infantil.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission py-5">
+      <div class="container">
+        <div class="mission-card p-4 rounded-16" style="background:var(--lilac)">
+          <div class="row align-items-center">
+            <div class="col-md-7 scroll-reveal">
+              <h2 class="mb-3">Misión</h2>
+              <p class="m-0">En Crecemos buscamos empoderar a los niños para superar desafíos, construir resiliencia y desarrollar inteligencia emocional. Creemos que cada niño merece la oportunidad de alcanzar su potencial.</p>
+            </div>
+            <div class="col-md-5 text-center scroll-reveal">
+              <img src="https://i.pinimg.com/736x/54/12/fd/5412fd53f3d0f1b6534e2db9932c019f.jpg" alt="ilustracion" class="img-fluid fade-in">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="why py-5">
+      <div class="container">
+        <h2 class="section-title text-center mb-4 scroll-reveal">¿Por qué elegirnos?</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="why-card p-3 rounded-16 scroll-reveal">
+              <img src="https://i.pinimg.com/1200x/08/03/01/0803014d0f67631d12a8ec16ef9b91fa.jpg" alt="icono" class="why-icon fade-in mx-auto d-block">
+              <h4>Profesionales certificados</h4>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="why-card p-3 rounded-16 scroll-reveal">
+              <img src="https://i.pinimg.com/1200x/08/03/01/0803014d0f67631d12a8ec16ef9b91fa.jpg" alt="icono" class="why-icon fade-in mx-auto d-block">
+              <h4>Abordaje emocional </h4>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="why-card p-3 rounded-16 scroll-reveal">
+              <img src="https://i.pinimg.com/1200x/08/03/01/0803014d0f67631d12a8ec16ef9b91fa.jpg" alt="icono" class="why-icon fade-in mx-auto d-block">
+              <h4>Enfoque centrado en el niño</h4>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="why-card p-3 rounded-16 scroll-reveal">
+              <img src="https://i.pinimg.com/1200x/08/03/01/0803014d0f67631d12a8ec16ef9b91fa.jpg" alt="icono" class="why-icon fade-in mx-auto d-block">
+              <h4>Espacios seguros</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>
+        <strong>Crecemos</strong> - Contacto: hola@crecemos.org · Tel: +591 79745425
+      </div>
+      <div class="socials d-flex gap-3">
+        <a href="#" aria-label="facebook">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forest)"><path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" aria-label="instagram">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forest)"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3"/></svg>
+        </a>
+      </div>
+      <div class="small">&copy; 2025 Crecemos. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Scroll reveal script
+    document.addEventListener('DOMContentLoaded', function() {
+      const scrollElements = document.querySelectorAll('.scroll-reveal');
+      const elementInView = (el, dividend = 1) => {
+        const elementTop = el.getBoundingClientRect().top;
+        return (
+          elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+        );
+      };
+      const displayScrollElement = (element) => {
+        element.classList.add('active');
+      };
+      const hideScrollElement = (element) => {
+        element.classList.remove('active');
+      };
+      const handleScrollAnimation = () => {
+        scrollElements.forEach((el) => {
+          if (elementInView(el, 1.25)) {
+            displayScrollElement(el);
+          } else {
+            hideScrollElement(el);
+          }
+        });
+      };
+      window.addEventListener('scroll', () => {
+        handleScrollAnimation();
+      });
+      // Initial check
+      handleScrollAnimation();
+
+      // Toggle service details on button click
+      const detailButtons = document.querySelectorAll('.service-card .btn-outline');
+      detailButtons.forEach(button => {
+        button.addEventListener('click', function(event) {
+          event.preventDefault();
+          const serviceCard = this.closest('.col-12.col-md-6.col-lg-3');
+          if (!serviceCard) return;
+          const details = serviceCard.querySelector('.service-details');
+          if (!details) return;
+          if (details.style.display === 'block') {
+            details.style.display = 'none';
+          } else {
+            details.style.display = 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+:root {
+  --green: #A9C6A8;
+  --forest: #6A8B6F;
+  --pink: #F1D0E3;
+  --lilac: #EEDBF5;
+  --yellow: #F4D78B;
+  --black: #000000;
+  --white: #FFFFFF;
+  --error: #FF4D6D;
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-weight:300;
+  margin:0;
+  background:var(--white);
+  color:#222;
+}
+
+/* Header */
+.site-header{background:transparent}
+.logo-text{
+  font-family: 'Baloo 2', cursive;
+  font-size:1.4rem;
+  color:var(--forest);
+}
+.nav-link{color:var(--forest)}
+.nav-link.active{font-weight:600}
+
+/* Hero */
+.hero{padding-top:3rem;padding-bottom:3rem}
+.display-title{
+  font-family:'Baloo 2', cursive;
+  font-size:2rem;
+  color:var(--black);
+}
+.lead{font-weight:300}
+.btn-primary{
+  background:var(--forest);
+  border-color:transparent;
+  font-family: 'Poppins';
+  font-weight:600;
+  border-radius:16px;
+  padding:0.75rem 1.2rem;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(106,139,111,0.12)}
+.btn-outline{
+  background:var(--pink);
+  color:var(--forest);
+  border-radius:16px;
+  font-weight:600;
+}
+.btn-outline:hover{transform:scale(1.02)}
+
+/* Cards */
+.service-card{border-radius:16px;border:0;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.service-card .icon svg{display:block}
+.mission-card{border-radius:16px}
+.why-card{background:var(--white);border-radius:16px;border:1px dashed rgba(106,139,111,0.12);text-align:center}
+.why-card h4{font-size:1rem;margin-top:.5rem}
+
+/* Footer */
+footer{background:transparent}
+
+/* Rounded helper */
+.rounded-16{border-radius:16px}
+
+/* Calendar */
+.calendar{min-height:220px}
+.calendar .month{display:flex;justify-content:space-between;align-items:center}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.day{padding:10px;border-radius:8px;text-align:center;background:var(--white);border:1px solid rgba(0,0,0,0.04)}
+.day:hover{cursor:pointer;transform:translateY(-4px);transition:transform .12s}
+.day.disabled{opacity:.3}
+.day.selected{background:var(--green);color:#fff;border:1px solid rgba(0,0,0,0.06)}
+
+/* Form validation */
+.invalid-feedback{color:var(--error)}
+#contactMessage.success{color:var(--green)}
+#contactMessage.error{color:var(--error)}
+#appointmentMessage.success{color:var(--green)}
+#appointmentMessage.error{color:var(--error)}
+
+/* Responsive */
+@media(min-width:768px){
+  .display-title{font-size:2.8rem}
+}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeInUp .5s ease both}
+
+/* small tweaks */
+.section-title{font-family:'Baloo 2'}
+.small{text-font-weight:300}
+
+/* accessibility focus */
+.day:focus{outline:3px solid rgba(169,198,168,0.35)}
+
+/* ensure rounded inputs */
+.form-control, .form-select{border-radius:12px}
+ /* Hero image styling - icon size */
+    .hero-img {
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Servicios - cards images - icon size */
+    .service-icon {
+      max-height: 60px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Misión image styling - icon size */
+    .mission img {
+      max-height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Why choose us icon styling - icon size */
+    .why-icon {
+      max-height: 40px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
